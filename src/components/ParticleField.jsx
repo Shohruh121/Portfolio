@@ -58,7 +58,7 @@ export default function ParticleField() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(108, 99, 255, ${p.opacity})`;
+        ctx.fillStyle = `rgba(17, 24, 39, ${p.opacity * 0.3})`;
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -68,7 +68,7 @@ export default function ParticleField() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(108, 99, 255, ${0.08 * (1 - d / 120)})`;
+            ctx.strokeStyle = `rgba(17, 24, 39, ${0.05 * (1 - d / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

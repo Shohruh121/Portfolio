@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2 } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const navLinks = [
   { name: 'Bosh sahifa', href: '#home' },
@@ -44,29 +44,27 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-dark/80 backdrop-blur-xl border-b border-dark-border shadow-lg shadow-primary/5'
+            ? 'bg-white/90 backdrop-blur-xl border-b border-border shadow-sm'
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="max-w-6xl w-full mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 lg:h-[72px]">
             <motion.a
               href="#home"
               onClick={(e) => { e.preventDefault(); handleClick('#home'); }}
-              className="flex items-center gap-2 group"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2.5 group ml-2 lg:ml-4"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/25">
-                <Code2 className="w-5 h-5 text-white" />
+              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                <span className="text-white font-heading font-bold text-sm">A</span>
               </div>
-              <span className="font-heading font-bold text-xl tracking-tight">
-                <span className="text-white">AVIS</span>
-                <span className="text-primary">.</span>
-                <span className="text-accent text-sm font-medium">dev</span>
+              <span className="font-heading font-bold text-lg tracking-tight text-heading">
+                AVIC<span className="text-primary">.</span><span className="text-text-light text-sm font-medium">dev</span>
               </span>
             </motion.a>
 
@@ -76,17 +74,17 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); handleClick(link.href); }}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
+                  className={`relative px-4 py-2 text-[13px] font-medium rounded-lg transition-all duration-200 ${
                     activeSection === link.href.replace('#', '')
-                      ? 'text-white'
-                      : 'text-gray-text hover:text-white'
+                      ? 'text-heading'
+                      : 'text-text-light hover:text-heading'
                   }`}
                 >
                   {activeSection === link.href.replace('#', '') && (
                     <motion.div
                       layoutId="activeNav"
-                      className="absolute inset-0 bg-primary/10 border border-primary/20 rounded-lg"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 bg-primary/[0.06] rounded-lg"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
                   <span className="relative z-10">{link.name}</span>
@@ -95,22 +93,20 @@ export default function Navbar() {
             </div>
 
             <div className="hidden lg:block">
-              <motion.a
+              <a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); handleClick('#contact'); }}
-                whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(108, 99, 255, 0.4)' }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 py-2.5 bg-gradient-to-r from-primary to-primary-dark text-white text-sm font-semibold rounded-xl transition-all duration-300"
+                className="px-5 py-2 btn-primary text-white text-[13px] font-semibold rounded-lg inline-block"
               >
                 Bog'lanish
-              </motion.a>
+              </a>
             </div>
 
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 rounded-lg text-gray-text hover:text-white hover:bg-dark-card transition-all"
+              className="lg:hidden p-2 rounded-lg text-text-light hover:text-heading hover:bg-bg-muted transition-all"
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -119,32 +115,33 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             className="fixed inset-0 z-40 lg:hidden"
           >
-            <div className="absolute inset-0 bg-dark/95 backdrop-blur-xl" onClick={() => setMobileOpen(false)} />
+            <div className="absolute inset-0 bg-white/80 backdrop-blur-xl" onClick={() => setMobileOpen(false)} />
             <motion.div
-              initial={{ opacity: 0, y: -30 }}
+              initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="relative mt-20 mx-4 p-6 rounded-2xl glass-card"
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ delay: 0.05, duration: 0.2 }}
+              className="relative mt-18 mx-4 p-5 rounded-2xl bg-white border border-border shadow-lg"
             >
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1">
                 {navLinks.map((link, i) => (
                   <motion.a
                     key={link.name}
                     href={link.href}
                     onClick={(e) => { e.preventDefault(); handleClick(link.href); }}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + i * 0.05 }}
-                    className={`px-4 py-3 rounded-xl text-base font-medium transition-all ${
+                    transition={{ delay: 0.05 + i * 0.03 }}
+                    className={`px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                       activeSection === link.href.replace('#', '')
-                        ? 'text-white bg-primary/10 border border-primary/20'
-                        : 'text-gray-text hover:text-white hover:bg-dark-card'
+                        ? 'text-primary bg-primary/[0.06]'
+                        : 'text-text-light hover:text-heading hover:bg-bg-muted'
                     }`}
                   >
                     {link.name}
@@ -153,10 +150,10 @@ export default function Navbar() {
                 <motion.a
                   href="#contact"
                   onClick={(e) => { e.preventDefault(); handleClick('#contact'); }}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="mt-2 px-4 py-3 bg-gradient-to-r from-primary to-primary-dark text-white text-center font-semibold rounded-xl"
+                  transition={{ delay: 0.3 }}
+                  className="mt-2 px-4 py-3 btn-primary text-white text-center text-sm font-semibold rounded-xl"
                 >
                   Bog'lanish
                 </motion.a>

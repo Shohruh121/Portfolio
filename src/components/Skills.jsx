@@ -11,7 +11,6 @@ const skillCategories = [
       { name: 'Vue.js / Nuxt.js', level: 80 },
       { name: 'Framer Motion', level: 88 },
     ],
-    color: 'primary',
   },
   {
     title: 'Mobile',
@@ -22,7 +21,6 @@ const skillCategories = [
       { name: 'iOS (Swift)', level: 75 },
       { name: 'Expo', level: 88 },
     ],
-    color: 'accent',
   },
   {
     title: 'Backend & Tools',
@@ -33,7 +31,6 @@ const skillCategories = [
       { name: 'Firebase / Supabase', level: 88 },
       { name: 'Git / Docker', level: 85 },
     ],
-    color: 'primary',
   },
 ];
 
@@ -45,57 +42,47 @@ const techLogos = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-24 lg:py-32 bg-dark-light/50 flex justify-center">
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 right-0 glow-line" />
-        <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[200px]" />
-      </div>
+    <section id="skills" className="relative py-24 lg:py-32 flex justify-center">
 
-      <div className="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-6xl w-full mx-auto px-5 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Texnologiyalar"
           title="Ko'nikmalarim"
           description="Ishlatadigan texnologiyalar va vositalar"
         />
 
-        <div className="grid lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid lg:grid-cols-3 gap-4 mb-12">
           {skillCategories.map((category, ci) => (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: ci * 0.15 }}
-              className="glass-card rounded-2xl p-6 lg:p-8"
+              transition={{ duration: 0.4, delay: ci * 0.1 }}
+              className="card-42 p-6"
             >
-              <h3 className={`font-heading font-bold text-xl mb-6 ${
-                category.color === 'primary' ? 'text-primary' : 'text-accent'
-              }`}>
+              <h3 className="font-heading font-semibold text-base text-primary mb-5">
                 {category.title}
               </h3>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {category.skills.map((skill, si) => (
                   <div key={skill.name}>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-white">{skill.name}</span>
-                      <span className="text-xs text-gray-text">{skill.level}%</span>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-sm font-medium text-heading">{skill.name}</span>
+                      <span className="text-[11px] text-text-muted">{skill.level}%</span>
                     </div>
-                    <div className="h-2 bg-dark-border rounded-full overflow-hidden">
+                    <div className="h-1.5 bg-bg-muted rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}
                         viewport={{ once: true }}
                         transition={{
-                          duration: 1.2,
-                          delay: ci * 0.15 + si * 0.1,
+                          duration: 1,
+                          delay: ci * 0.1 + si * 0.08,
                           ease: 'easeOut',
                         }}
-                        className={`h-full rounded-full ${
-                          category.color === 'primary'
-                            ? 'bg-gradient-to-r from-primary to-primary-light'
-                            : 'bg-gradient-to-r from-accent to-accent-light'
-                        }`}
+                        className="h-full rounded-full bg-gradient-to-r from-primary to-primary-light"
                       />
                     </div>
                   </div>
@@ -106,25 +93,24 @@ export default function Skills() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass-card rounded-2xl p-8 lg:p-12"
+          transition={{ duration: 0.4 }}
+          className="card-42 p-6 lg:p-8"
         >
-          <h3 className="font-heading font-bold text-xl text-white text-center mb-8">
+          <h3 className="font-heading font-semibold text-base text-heading text-center mb-6">
             Ishlatadigan texnologiyalar
           </h3>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-2">
             {techLogos.map((tech, i) => (
               <motion.div
                 key={tech}
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: i * 0.03 }}
-                whileHover={{ scale: 1.1, y: -4 }}
-                className="px-5 py-2.5 rounded-xl bg-dark-card border border-dark-border text-sm font-medium text-gray-text hover:text-white hover:border-primary/30 hover:bg-primary/5 transition-all duration-300 cursor-default"
+                transition={{ duration: 0.2, delay: i * 0.02 }}
+                className="px-4 py-2 rounded-lg bg-bg-muted border border-border text-sm font-medium text-text-light hover:text-primary hover:border-primary/20 hover:bg-primary/[0.04] transition-all duration-200 cursor-default"
               >
                 {tech}
               </motion.div>

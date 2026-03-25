@@ -9,10 +9,10 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-dark">
+    <div className="min-h-screen bg-bg">
       <Navbar />
-      <div className="space-y-24 lg:space-y-28">
-        <Hero />
+      <Hero />
+      <div className="space-y-0">
         <About />
         <Services />
         <Portfolio />
